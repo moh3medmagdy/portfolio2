@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Ahmed | Full Stack Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ========== CSS START ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+        }
+        .bg-animation::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(236,72,153,0.1) 0%, transparent 40%),
+                        radial-gradient(circle at 20% 80%, rgba(6,182,212,0.1) 0%, transparent 40%);
+            animation: rotate 30s linear infinite;
+        }
+        @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Particles */
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .particle {
+            position: absolute; width: 4px; height: 4px;
+            background: rgba(99,102,241,0.5); border-radius: 50%;
+            animation: float 15s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; } 90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: rgba(2,6,23,0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.3s;
+        }
+        .logo {
+            font-size: 1.8rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a {
+            color: var(--light); text-decoration: none; font-weight: 600;
+            transition: all 0.3s; position: relative; font-size: 0.9rem;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%; max-width: 1200px; margin: 0 auto;
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+        }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 {
+            font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;
+            position: relative; display: inline-block;
+        }
+        .section-header h2::after {
+            content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 4px; background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        .section-header p { color: var(--gray); font-size: 1.1rem; margin-top: 1.5rem; }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
+            border: none; font-family: 'Cairo', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;
+            box-shadow: 0 10px 30px rgba(99,102,241,0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(99,102,241,0.5); }
+        .btn-outline {
+            background: transparent; color: var(--light); border: 2px solid rgba(255,255,255,0.2);
+        }
+        .btn-outline:hover { border-color: var(--primary); background: rgba(99,102,241,0.1); }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg); padding: 2rem; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px); border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Timeline */
+        .timeline { position: relative; padding: 2rem 0; }
+        .timeline::before {
+            content: ''; position: absolute; left: 30px; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+        .timeline-item { position: relative; padding-left: 80px; margin-bottom: 3rem; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: 21px; top: 5px; width: 20px; height: 20px;
+            border-radius: 50%; background: var(--primary); border: 4px solid var(--darker);
+            box-shadow: 0 0 20px rgba(99,102,241,0.5);
+        }
+        .timeline-content {
+            background: var(--card-bg); padding: 2rem; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s;
+        }
+        .timeline-content:hover { transform: translateX(10px); border-color: var(--primary); }
+        .timeline-content h3 { font-size: 1.3rem; color: var(--light); margin-bottom: 0.5rem; }
+        .timeline-content .institution { color: var(--primary); font-weight: 700; margin-bottom: 0.5rem; }
+        .timeline-content .date { color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .timeline-content .description { color: #cbd5e1; line-height: 1.8; }
+
+        /* Skill Bars */
+        .skill-item { margin-bottom: 1.5rem; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .skill-header span { font-weight: 600; }
+        .skill-bar { height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden; }
+        .skill-progress {
+            height: 100%; border-radius: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            animation: fillBar 2s ease-out forwards; transform-origin: left; transform: scaleX(0);
+        }
+        @keyframes fillBar { to { transform: scaleX(1); } }
+
+        /* Tech Tags */
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+        .tech-tag {
+            padding: 0.3rem 1rem; background: rgba(99,102,241,0.1); color: var(--primary);
+            border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+            border: 1px solid rgba(99,102,241,0.2);
+        }
+
+        /* Form */
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 1rem; border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);
+            color: var(--light); font-family: 'Cairo', sans-serif; font-size: 1rem; transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--primary); box-shadow: 0 0 20px rgba(99,102,241,0.2);
+        }
+        .form-group textarea { min-height: 150px; resize: vertical; }
+
+        /* Footer */
+        footer { text-align: center; padding: 3rem; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.05); }
+        footer p { color: var(--gray); }
+
+        /* Scroll animations */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--primary), var(--secondary)); border-radius: 5px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: rgba(2,6,23,0.95); padding: 1rem; gap: 1rem; }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .section-header h2 { font-size: 2rem; }
+            section { padding: 4rem 1.5rem; min-height: auto; }
+            .timeline::before { left: 15px; }
+            .timeline-item { padding-left: 50px; }
+            .timeline-item::before { left: 6px; width: 16px; height: 16px; }
+        }
+        /* ========== CSS END ========== */
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav id="navbar">
+        <div class="logo">Mohamed Magdy</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#training">Training</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <!-- ========== 1. HOME / COVER PHOTO + NAME + TITLE ========== -->
+    <section id="home" style="min-height:100vh; text-align:center; padding-top:8rem;">
+        <div style="max-width:800px; margin:0 auto;">
+            <img src="1.jpeg"
+                 alt="Cover Photo"
+                 style="width:180px; height:180px; border-radius:50%; object-fit:cover; margin-bottom:2rem;
+                        border:4px solid transparent;
+                        background:linear-gradient(var(--darker),var(--darker)) padding-box,
+                                   linear-gradient(135deg,var(--primary),var(--secondary),var(--accent)) border-box;
+                        box-shadow:0 0 60px rgba(99,102,241,0.3);">
+            <h1 style="font-size:3.5rem; font-weight:800; margin-bottom:0.5rem;
+                       background:linear-gradient(135deg,var(--light),var(--primary),var(--secondary));
+                       -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+                Mohamed Magdy
+            </h1>
+            <p style="font-size:1.5rem; color:var(--accent); font-weight:600; margin-bottom:1rem;">
+                Full Stack Developer
+            </p>
+
+            <div style="display:flex; gap:1rem; justify-content:center; margin-bottom:2rem;">
+                <a href="https://www.linkedin.com/in/mohamedmagdy22" target="_blank"
+                   style="width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+                          background:var(--card-bg); color:var(--light); font-size:1.3rem; transition:all 0.3s;
+                          border:1px solid rgba(255,255,255,0.1);"
+                   onmouseover="this.style.transform='translateY(-5px)'; this.style.background='linear-gradient(135deg,var(--primary),var(--secondary))';"
+                   onmouseout="this.style.transform='translateY(0)'; this.style.background='var(--card-bg)';">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/moh3medmagdy" target="_blank"
+                   style="width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+                          background:var(--card-bg); color:var(--light); font-size:1.3rem; transition:all 0.3s;
+                          border:1px solid rgba(255,255,255,0.1);"
+                   onmouseover="this.style.transform='translateY(-5px)'; this.style.background='linear-gradient(135deg,var(--primary),var(--secondary))';"
+                   onmouseout="this.style.transform='translateY(0)'; this.style.background='var(--card-bg)';">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank"
+                   style="width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+                          background:var(--card-bg); color:var(--light); font-size:1.3rem; transition:all 0.3s;
+                          border:1px solid rgba(255,255,255,0.1);"
+                   onmouseover="this.style.transform='translateY(-5px)'; this.style.background='linear-gradient(135deg,var(--primary),var(--secondary))';"
+                   onmouseout="this.style.transform='translateY(0)'; this.style.background='var(--card-bg)';">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank"
+                   style="width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+                          background:var(--card-bg); color:var(--light); font-size:1.3rem; transition:all 0.3s;
+                          border:1px solid rgba(255,255,255,0.1);"
+                   onmouseover="this.style.transform='translateY(-5px)'; this.style.background='linear-gradient(135deg,var(--primary),var(--secondary))';"
+                   onmouseout="this.style.transform='translateY(0)'; this.style.background='var(--card-bg)';">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+            <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+                <a href="#contact" class="btn btn-primary">Contact Me</a>
+                <a href="#" class="btn btn-outline" onclick="alert('CV download coming soon!'); return false;">
+                    <i class="fas fa-download"></i> Download CV
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 2. ABOUT ========== -->
+    <section id="about">
+        <div class="section-header fade-in">
+            <h2>About Me</h2>
+            <p>Full Stack Developer | PHP, Laravel, MySQL | Building Scalable Web Applications</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;" class="fade-in">
+            <div style="font-size:1.1rem; line-height:2; color:#cbd5e1;">
+                <p>I am a Computer Science student passionate about web development and software engineering. I specialize in Backend Development using PHP and Laravel. I enjoy building complete web applications, designing databases, developing APIs, and solving real-world business problems through technology.</p>
+                <p style="margin-top:1rem;">I continuously work on developing my skills and expanding my knowledge in AI, frontend development, and building powerful and secure APIs. I always strive to deliver the best results with the highest quality standards.</p>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem;">
+                <div class="card" style="text-align:center;">
+                    <i class="fas fa-code" style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;"></i>
+                    <h3 style="font-size:2rem; font-weight:800; background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">+10</h3>
+                    <p style="color:var(--gray); font-weight:600;">Projects Completed</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <i class="fas fa-users" style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;"></i>
+                    <h3 style="font-size:2rem; font-weight:800; background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">10+</h3>
+                    <p style="color:var(--gray); font-weight:600;">Happy Clients</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <i class="fas fa-certificate" style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;"></i>
+                    <h3 style="font-size:2rem; font-weight:800; background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">10+</h3>
+                    <p style="color:var(--gray); font-weight:600;">Certifications</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <i class="fas fa-clock" style="font-size:2.5rem; color:var(--primary); margin-bottom:1rem;"></i>
+                    <h3 style="font-size:2rem; font-weight:800; background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">1+</h3>
+                    <p style="color:var(--gray); font-weight:600;">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 3. EDUCATION ========== -->
+    <section id="education">
+        <div class="section-header fade-in">
+            <h2>Education</h2>
+            <p>Academic qualifications and degrees</p>
+        </div>
+        <div class="timeline fade-in">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Bachelor of Computer Science</h3>
+                    <p class="institution">HTI</p>
+                    <p class="date"><i class="far fa-calendar-alt"></i> 2023 - 2027</p>
+                    <p class="description">Major in Computer Science with a focus on software development and software engineering. Overall grade: Excellent with Honors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 4. WORK EXPERIENCE ========== -->
+    <section id="experience">
+        <div class="section-header fade-in">
+            <h2>Work Experience</h2>
+            <p>My professional career and companies I've worked with</p>
+        </div>
+        <div class="timeline fade-in">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Freelance Backend Developer</h3>
+                    <p class="institution">Advanced Tech Solutions</p>
+                    <p class="date"><i class="far fa-calendar-alt"></i> 2025 - Present</p>
+                    <p class="description">Developing web applications using Laravel
+Designing relational databases
+Building RESTful APIs
+Bug fixing and system optimization</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>The National Telecommunication Institute (NTI)</h3>
+                    <p class="institution">Full Stack Developer | PHP & Laravel</p>
+                    <p class="date"><i class="far fa-calendar-alt"></i> 3-2026 - 6-2026</p>
+                    <p class="description">Building secure, scalable, and high-performance web applications using PHP, Laravel, MySQL, REST APIs, and modern development practices</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Backend Development Intern</h3>
+                    <p class="institution">Route Academy </p>
+                    <p class="date"><i class="far fa-calendar-alt"></i> 2024 - 2025</p>
+                    <p class="description">Building secure, scalable, and high-performance web applications using PHP, Laravel, MySQL, REST APIs, and modern development practices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 5. PROJECTS ========== -->
+    <section id="projects">
+        <div class="section-header fade-in">
+            <h2>Projects</h2>
+            <p>Some of my featured work</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:2rem;">
+            <div class="card fade-in" style="overflow:hidden; padding:0;">
+                <div style="height:200px; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:4rem; color:white;">
+                   
+                </div>
+                <div style="padding:2rem;">
+                    <h3 style="font-size:1.4rem; margin-bottom:0.5rem;">Restaurant POS System</h3>
+                    <p style="color:var(--gray); margin-bottom:1rem; line-height:1.8;">A complete restaurant management system that handles orders, customers, tables, inventory, and reports.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">OOP</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">Bootstrap</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                    <div style="display:flex; gap:1rem;">
+                        <a href="https://github.com/moh3medmagdy/Restaurant-POS-System.git" style="color:var(--light); text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-weight:600;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="https://github.com/moh3medmagdy/Restaurant-POS-System.git" style="color:var(--light); text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-weight:600;"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card fade-in" style="overflow:hidden; padding:0;">
+                <div style="height:200px; background:linear-gradient(135deg,#06b6d4,#3b82f6); display:flex; align-items:center; justify-content:center; font-size:4rem; color:white;">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div style="padding:2rem;">
+                    <h3 style="font-size:1.4rem; margin-bottom:0.5rem;">Hospital Management System</h3>
+                    <p style="color:var(--gray); margin-bottom:1rem; line-height:1.8;">A hospital management platform for managing patients, doctors, appointments, and medical records</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Bootstrap</span>
+                    </div>
+                    <div style="display:flex; gap:1rem;">
+                        <a href="#" style="color:var(--light); text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-weight:600;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="#" style="color:var(--light); text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-weight:600;"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card fade-in" style="overflow:hidden; padding:0;">
+                <div style="height:200px; background:linear-gradient(135deg,#ec4899,#f43f5e); display:flex; align-items:center; justify-content:center; font-size:4rem; color:white;">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div style="padding:2rem;">
+                    <h3 style="font-size:1.4rem; margin-bottom:0.5rem;">Food Ordering System</h3>
+                    <p style="color:var(--gray); margin-bottom:1rem; line-height:1.8;">Online food ordering platform with user authentication, order tracking, and payment-ready architecture.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Bootstrap</span>
+                    </div>
+                    <div style="display:flex; gap:1rem;">
+                        <a href="#" style="color:var(--light); text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-weight:600;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="https://github.com/moh3medmagdy/Food-Ordering-System.git" style="color:var(--light); text-decoration:none; display:flex; align-items:center; gap:0.5rem; font-weight:600;"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 6. TRAINING & COURSES ========== -->
+    <section id="training">
+        <div class="section-header fade-in">
+            <h2>Training & Courses</h2>
+            <p>Certifications and professional training</p>
+        </div>
+        <div class="timeline fade-in">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Route Academy Certification</h3>
+                    <p class="institution">Backend Developer | PHP & Laravel</p>
+                    <p class="date"><i class="far fa-calendar-alt"></i> 2025</p>
+                    <p class="description">Building secure, scalable, and high-performance web applications using PHP, Laravel, MySQL, REST APIs, and modern development practices</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>React Developer Certification</h3>
+                    <p class="institution">Meta (Facebook)</p>
+                    <p class="date"><i class="far fa-calendar-alt"></i> 2023</p>
+                    <p class="description">Specialized training program in advanced React application development. Hooks, Context API, Performance Optimization, Testing.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Full Stack Development Certification</h3>
+                    <p class="institution">The National Telecommunication Institute (NTI)</p>
+                    <p class="date"><i class="far fa-calendar-alt"></i> 2023</p>
+                    <p class="description">Specialized training program in advanced Laravel application development. Eloquent ORM, Artisan CLI, Testing, and Deployment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 7. SKILLS ========== -->
+    <section id="skills">
+        <div class="section-header fade-in">
+            <h2>Skills</h2>
+            <p>Technical and interpersonal skills</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem;" class="fade-in">
+            <div class="card" style="padding:2.5rem;">
+                <h3 style="font-size:1.5rem; margin-bottom:2rem; display:flex; align-items:center; gap:1rem;">
+                    <i class="fas fa-laptop-code" style="font-size:1.8rem; color:var(--primary);"></i> Hard Skills
+                </h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span>PHP</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Laravel</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>MySQL</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>REST APIs</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Database (SQL / NoSQL)</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Git & GitHub</span><span>75%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div>
+                </div>
+            </div>
+            <div class="card" style="padding:2.5rem;">
+                <h3 style="font-size:1.5rem; margin-bottom:2rem; display:flex; align-items:center; gap:1rem;">
+                    <i class="fas fa-users" style="font-size:1.8rem; color:var(--primary);"></i> Soft Skills
+                </h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Communication & Collaboration</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Problem Solving</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Time Management</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Continuous Learning</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Leadership & Teamwork</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Critical Thinking</span><span>88%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:88%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 8. SERVICES ========== -->
+    <section id="services">
+        <div class="section-header fade-in">
+            <h2>Services</h2>
+            <p>What I can offer you</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem;">
+            <div class="card fade-in" style="text-align:center; padding:3rem 2rem; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--primary),var(--secondary));"></div>
+                <i class="fas fa-globe" style="font-size:3.5rem; color:var(--primary); margin-bottom:1.5rem; display:block;"></i>
+                <h3 style="font-size:1.4rem; margin-bottom:1rem;">Website Development</h3>
+                <p style="color:var(--gray); line-height:1.8;">Design and development of complete, responsive, and high-performance websites using the latest technologies.</p>
+            </div>
+            <div class="card fade-in" style="text-align:center; padding:3rem 2rem; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--primary),var(--secondary));"></div>
+                <i class="fas fa-plug" style="font-size:3.5rem; color:var(--primary); margin-bottom:1.5rem; display:block;"></i>
+                <h3 style="font-size:1.4rem; margin-bottom:1rem;">API Development</h3>
+                <p style="color:var(--gray); line-height:1.8;">Building secure and scalable RESTful and GraphQL APIs for seamless integration.</p>
+            </div>
+            <div class="card fade-in" style="text-align:center; padding:3rem 2rem; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--primary),var(--secondary));"></div>
+                <i class="fas fa-mobile-alt" style="font-size:3.5rem; color:var(--primary); margin-bottom:1.5rem; display:block;"></i>
+                <h3 style="font-size:1.4rem; margin-bottom:1rem;">Laravel Backend Developments</h3>
+                <p style="color:var(--gray); line-height:1.8;">Developing robust and scalable backend applications using the Laravel framework.</p>
+            </div>
+            <div class="card fade-in" style="text-align:center; padding:3rem 2rem; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--primary),var(--secondary));"></div>
+                <i class="fas fa-database" style="font-size:3.5rem; color:var(--primary); margin-bottom:1.5rem; display:block;"></i>
+                <h3 style="font-size:1.4rem; margin-bottom:1rem;">Database Management</h3>
+                <p style="color:var(--gray); line-height:1.8;">Designing and optimizing databases to ensure high performance and complete data security.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== 9. TESTIMONIALS ========== -->
+    <section id="testimonials">
+        <div class="section-header fade-in">
+            <h2>Testimonials</h2>
+            <p>What clients say about my work</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:2rem;">
+            <div class="card fade-in" style="position:relative; padding:2.5rem;">
+                <div style="position:absolute; top:20px; right:30px; font-size:5rem; color:rgba(99,102,241,0.2); font-weight:800; line-height:1;">"</div>
+                <p style="font-size:1.1rem; line-height:2; color:#cbd5e1; margin-bottom:2rem; position:relative; z-index:1;">Mohamed is an exceptional and professional developer. He developed our website with high quality and in record time. I highly recommend working with him.</p>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <div style="width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:700; color:white;">A</div>
+                    <div>
+                        <h4 style="font-size:1.1rem; margin-bottom:0.2rem;">Ahmed Khaled</h4>
+                        <p style="color:var(--gray); font-size:0.9rem;">CEO - Tech Company</p>
+                        <div style="color:#fbbf24; margin-top:0.5rem;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card fade-in" style="position:relative; padding:2.5rem;">
+                <div style="position:absolute; top:20px; right:30px; font-size:5rem; color:rgba(99,102,241,0.2); font-weight:800; line-height:1;">"</div>
+                <p style="font-size:1.1rem; line-height:2; color:#cbd5e1; margin-bottom:2rem; position:relative; z-index:1;">Working with Mohamed was a great experience. He understands requirements quickly and provides creative solutions. The project was delivered before the deadline.</p>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <div style="width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:700; color:white;">S</div>
+                    <div>
+                        <h4 style="font-size:1.1rem; margin-bottom:0.2rem;">Sarah Mahmoud</h4>
+                        <p style="color:var(--gray); font-size:0.9rem;">Founder - E-Commerce Store</p>
+                        <div style="color:#fbbf24; margin-top:0.5rem;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card fade-in" style="position:relative; padding:2.5rem;">
+                <div style="position:absolute; top:20px; right:30px; font-size:5rem; color:rgba(99,102,241,0.2); font-weight:800; line-height:1;">"</div>
+                <p style="font-size:1.1rem; line-height:2; color:#cbd5e1; margin-bottom:2rem; position:relative; z-index:1;">Mohamed's experience in API development helped us a lot in connecting our different systems. Clean and organized work with excellent documentation.</p>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <div style="width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:700; color:white;">M</div>
+                    <div>
+                        <h4 style="font-size:1.1rem; margin-bottom:0.2rem;">Mohamed Ali</h4>
+                        <p style="color:var(--gray); font-size:0.9rem;">CTO - Smart Systems Inc.</p>
+                        <div style="color:#fbbf24; margin-top:0.5rem;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 10. CONTACT ========== -->
+    <section id="contact">
+        <div class="section-header fade-in">
+            <h2>Contact Information</h2>
+            <p>Get in touch for any inquiry or project</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4rem;" class="fade-in">
+            <div style="display:flex; flex-direction:column; gap:2rem;">
+                <div style="display:flex; align-items:center; gap:1.5rem; padding:1.5rem; background:var(--card-bg); border-radius:15px; border:1px solid rgba(255,255,255,0.05); transition:all 0.3s;"
+                     onmouseover="this.style.borderColor='var(--primary)'; this.style.transform='translateX(5px)';"
+                     onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)';">
+                    <div style="width:50px; height:50px; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:white; flex-shrink:0;">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div><h4 style="font-size:1.1rem; margin-bottom:0.3rem;">Email</h4><p style="color:var(--gray);">mohamedeladawy563@gmail.com</p></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:1.5rem; padding:1.5rem; background:var(--card-bg); border-radius:15px; border:1px solid rgba(255,255,255,0.05); transition:all 0.3s;"
+                     onmouseover="this.style.borderColor='var(--primary)'; this.style.transform='translateX(5px)';"
+                     onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)';">
+                    <div style="width:50px; height:50px; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:white; flex-shrink:0;">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div><h4 style="font-size:1.1rem; margin-bottom:0.3rem;">Phone</h4><p style="color:var(--gray);">+201029210994</p></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:1.5rem; padding:1.5rem; background:var(--card-bg); border-radius:15px; border:1px solid rgba(255,255,255,0.05); transition:all 0.3s;"
+                     onmouseover="this.style.borderColor='var(--primary)'; this.style.transform='translateX(5px)';"
+                     onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)';">
+                    <div style="width:50px; height:50px; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:white; flex-shrink:0;">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div><h4 style="font-size:1.1rem; margin-bottom:0.3rem;">WhatsApp</h4><p style="color:var(--gray);">+20 1097698068</p></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:1.5rem; padding:1.5rem; background:var(--card-bg); border-radius:15px; border:1px solid rgba(255,255,255,0.05); transition:all 0.3s;"
+                     onmouseover="this.style.borderColor='var(--primary)'; this.style.transform='translateX(5px)';"
+                     onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)';">
+                    <div style="width:50px; height:50px; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:white; flex-shrink:0;">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div><h4 style="font-size:1.1rem; margin-bottom:0.3rem;">Location</h4><p style="color:var(--gray);">Cairo, Egypt</p></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:1.5rem; padding:1.5rem; background:var(--card-bg); border-radius:15px; border:1px solid rgba(255,255,255,0.05); transition:all 0.3s;"
+                     onmouseover="this.style.borderColor='var(--primary)'; this.style.transform='translateX(5px)';"
+                     onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)';">
+                    <div style="width:50px; height:50px; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--secondary)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:white; flex-shrink:0;">
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                    <div><h4 style="font-size:1.1rem; margin-bottom:0.3rem;">LinkedIn</h4><p style="color:var(--gray);">www.linkedin.com/in/mohamedmagdy22
+
+</p></div>
+                </div>
+            </div>
+            <div class="card" style="padding:3rem;">
+                <form onsubmit="event.preventDefault(); alert('Your message has been sent successfully! I will contact you soon.');">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Message subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>&copy; 2025 All Rights Reserved | Built with </i> by Mohamed Magdy</p>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Create floating particles
+        (function() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 15 + 's';
+                p.style.animationDuration = (15 + Math.random() * 10) + 's';
+                p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+                p.style.opacity = Math.random() * 0.5;
+                container.appendChild(p);
+            }
+        })();
+
+        // Scroll animations
+        (function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        })();
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            nav.style.background = window.scrollY > 100 ? 'rgba(2,6,23,0.95)' : 'rgba(2,6,23,0.8)';
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
