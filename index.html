@@ -152,16 +152,7 @@
         .timeline-content .description { color: #cbd5e1; line-height: 1.8; }
 
         /* Skill Bars */
-        .skill-item { margin-bottom: 1.5rem; }
-        .skill-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
-        .skill-header span { font-weight: 600; }
-        .skill-bar { height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden; }
-        .skill-progress {
-            height: 100%; border-radius: 5px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            animation: fillBar 2s ease-out forwards; transform-origin: left; transform: scaleX(0);
         }
-        @keyframes fillBar { to { transform: scaleX(1); } }
 
         /* Tech Tags */
         .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
@@ -210,6 +201,7 @@
         }
         /* ========== CSS END ========== */
     </style>
+<base target="_blank">
 </head>
 <body>
     <div class="bg-animation"></div>
@@ -499,64 +491,40 @@ Bug fixing and system optimization</p>
                 <h3 style="font-size:1.5rem; margin-bottom:2rem; display:flex; align-items:center; gap:1rem;">
                     <i class="fas fa-laptop-code" style="font-size:1.8rem; color:var(--primary);"></i> Hard Skills
                 </h3>
-                <div class="skill-item">
-                    <div class="skill-header"><span>PHP</span><span>95%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Laravel</span><span>90%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>MySQL</span><span>85%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>REST APIs</span><span>80%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Database (SQL / NoSQL)</span><span>85%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Git & GitHub</span><span>75%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">PHP</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">Laravel</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">MySQL</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">REST APIs</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">OOP</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">MVC Architecture</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">Git & GitHub</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">HTML</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">CSS</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">JavaScript</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">Bootstrap</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(99,102,241,0.15); color:var(--primary); border-radius:50px; font-weight:600; border:1px solid rgba(99,102,241,0.3); font-size:0.95rem;">Postman</span>
                 </div>
             </div>
             <div class="card" style="padding:2.5rem;">
                 <h3 style="font-size:1.5rem; margin-bottom:2rem; display:flex; align-items:center; gap:1rem;">
                     <i class="fas fa-users" style="font-size:1.8rem; color:var(--primary);"></i> Soft Skills
                 </h3>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Communication & Collaboration</span><span>95%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Problem Solving</span><span>90%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Time Management</span><span>85%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Continuous Learning</span><span>95%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Leadership & Teamwork</span><span>80%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header"><span>Critical Thinking</span><span>88%</span></div>
-                    <div class="skill-bar"><div class="skill-progress" style="width:88%"></div></div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+                    <span style="padding:0.6rem 1.2rem; background:rgba(236,72,153,0.15); color:var(--secondary); border-radius:50px; font-weight:600; border:1px solid rgba(236,72,153,0.3); font-size:0.95rem;">Communication</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(236,72,153,0.15); color:var(--secondary); border-radius:50px; font-weight:600; border:1px solid rgba(236,72,153,0.3); font-size:0.95rem;">Problem Solving</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(236,72,153,0.15); color:var(--secondary); border-radius:50px; font-weight:600; border:1px solid rgba(236,72,153,0.3); font-size:0.95rem;">Time Management</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(236,72,153,0.15); color:var(--secondary); border-radius:50px; font-weight:600; border:1px solid rgba(236,72,153,0.3); font-size:0.95rem;">Teamwork</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(236,72,153,0.15); color:var(--secondary); border-radius:50px; font-weight:600; border:1px solid rgba(236,72,153,0.3); font-size:0.95rem;">Adaptability</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(236,72,153,0.15); color:var(--secondary); border-radius:50px; font-weight:600; border:1px solid rgba(236,72,153,0.3); font-size:0.95rem;">Critical Thinking</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(236,72,153,0.15); color:var(--secondary); border-radius:50px; font-weight:600; border:1px solid rgba(236,72,153,0.3); font-size:0.95rem;">Self-Learning</span>
+                    <span style="padding:0.6rem 1.2rem; background:rgba(236,72,153,0.15); color:var(--secondary); border-radius:50px; font-weight:600; border:1px solid rgba(236,72,153,0.3); font-size:0.95rem;">Attention to Detail</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========== 8. SERVICES ========== -->
+<!-- ========== 8. SERVICES ========== -->
     <section id="services">
         <div class="section-header fade-in">
             <h2>Services</h2>
